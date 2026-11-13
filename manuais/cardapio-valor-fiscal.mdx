@@ -1,0 +1,347 @@
+---
+title: "\U0001F3F7️ Valor do Item na Fiscal"
+description: >-
+  Defina quanto cada item do combo, da promoção e do brinde vale na nota fiscal
+  sem mudar o preço que o cliente paga, com o campo Valor fiscal e a edição em
+  lote.
+---
+Em combo e em promoção o cliente paga um preço fechado, mas a nota precisa declarar cada item com o seu valor. O campo **Valor fiscal** diz quanto cada produto representa dentro desse total, e é ele que faz o brinde de cortesia aparecer na nota. O campo não muda o preço de venda nem o que o cliente paga: muda só o que é declarado.
+
+## Antes de começar
+
+Você configura o campo em dois lugares: no cadastro do produto e no do complemento. Antes de abrir a tela, confirme três coisas:
+
+<Callout kind="info" collapsed="false">
+  - A loja precisa estar com o **fiscal ativo** (emissão de nota configurada em alguma filial). Sem isso o campo **Valor fiscal** não aparece na tela.
+  - Sua conta BeeFood precisa da permissão de **editar o cardápio**. Não é preciso ter permissão de preço.
+  - Tenha em mãos a **conta pronta**: quanto cada item do combo deve valer na nota, somando exatamente o preço que o cliente paga.
+</Callout>
+
+As imagens deste manual têm marcações em verde (setas e números) indicando onde clicar ou o que observar em cada tela.
+
+## O que o campo é e o que ele não é
+
+Os dois campos convivem no cadastro do produto e respondem a perguntas diferentes.
+
+|                        | **Preço de Venda**          | **Valor fiscal**                   |
+| ---------------------- | --------------------------- | ---------------------------------- |
+| Para que serve         | o que o cliente paga        | o que é declarado na nota          |
+| Aparece para o cliente | sim, no cardápio e no cupom | não                                |
+| Muda o total do pedido | sim                         | **não**                            |
+| Se ficar vazio         | o item não tem preço        | a nota sai **pelo preço de venda** |
+
+Guarde esta frase, porque ela responde quase tudo: **o total da nota é sempre igual ao que o cliente pagou.** O valor fiscal só reparte esse total entre os itens, e nunca aumenta nem diminui a nota.
+
+## Passo 1. Abrir o produto no cardápio
+
+No menu, abra **Cardápio → Produtos**. Clique no **nome do produto** (1) para abrir o cadastro. No exemplo deste manual, o _Combo Tasty Bacon_, vendido a R$ 60,00.
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/cardapio-valor-fiscal/imagens-tratadas/01-cardapio-produtos.png" width="614" height="384" alt="A aba Produtos do Cardápio, com o combo do exemplo e o clique no nome do produto" />
+
+| Nº | O que é                                                                                    |
+| -- | ------------------------------------------------------------------------------------------ |
+| 1  | O **nome do produto** no cartão. O clique no nome abre o cadastro direto na aba _Produto_. |
+
+## Passo 2. Abrir as Opções avançadas
+
+O cadastro abre na aba **Produto**, com o **Preço de Venda** (1) no alto. Esse continua sendo o preço que o cliente paga, e não se mexe nele. Role até o fim da aba e clique em **Opções avançadas** (2): o bloco vem fechado, e é dentro dele que o campo mora.
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/cardapio-valor-fiscal/imagens-tratadas/02-produto-opcoes-avancadas.png" width="614" height="384" alt="Cadastro do produto com o Preço de Venda no alto e o bloco Opções avançadas ainda fechado" />
+
+| Nº | O que é                                                                           |
+| -- | --------------------------------------------------------------------------------- |
+| 1  | **Preço de Venda**: R$ 60,00 no exemplo. O valor fiscal não substitui este campo. |
+| 2  | **Opções avançadas**, no fim da aba _Produto_. Clique para abrir.                 |
+
+## Passo 3. Preencher o Valor fiscal e salvar
+
+Digite no campo **Valor fiscal** (1) quanto este produto deve valer na nota. No exemplo, R$ 42,00, porque a batata e o refrigerante do combo vão ficar com os R$ 18,00 restantes. O texto abaixo do campo (2) repete a regra: vazio significa emitir pelo preço de venda. Clique em **SALVAR E SAIR (F2)** (3).
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/cardapio-valor-fiscal/imagens-tratadas/03-produto-valor-fiscal.png" width="614" height="384" alt="Campo Valor fiscal preenchido com R$ 42,00, o texto de apoio e o botão SALVAR E SAIR (F2)" />
+
+| Nº | O que é                                                                                                                               |
+| -- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 1  | O campo **Valor fiscal**, com R$ 42,00. Aceita centavos e só aceita valor **positivo**.                                               |
+| 2  | O aviso **"Valor usado na emissão da nota fiscal, quando diferente do preço de venda. Deixe vazio para emitir pelo preço de venda."** |
+| 3  | **SALVAR E SAIR (F2)**. Enquanto você não salva, nada muda nas notas.                                                                 |
+
+<Callout kind="alert" collapsed="false">
+  **R$ 0,00 é o mesmo que vazio.** Não existe valor fiscal zero: digitar zero limpa o campo e o produto volta a ser emitido pelo preço de venda.
+</Callout>
+
+## Passo 4. Preencher também o brinde
+
+Agora o item que sai de cortesia. Abra **Cardápio → Complementos** e clique no complemento. No exemplo, a _Batata Frita Especial One_, que é a opção sem acréscimo do combo e por isso não tem preço nenhum (1). Abra as **Opções avançadas**, preencha o **Valor fiscal** (2) com R$ 8,00 e salve (3).
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/cardapio-valor-fiscal/imagens-tratadas/04-complemento-valor-fiscal.png" width="614" height="384" alt="Campo Valor fiscal no cadastro do complemento de cortesia, com R$ 8,00 e os preços de Delivery e Presencial vazios" />
+
+| Nº | O que é                                                                                                       |
+| -- | ------------------------------------------------------------------------------------------------------------- |
+| 1  | Os preços de _Delivery_ e _Presencial_ **vazios**: é um complemento de cortesia, que não soma nada ao pedido. |
+| 2  | O **Valor fiscal** do brinde, R$ 8,00. É o que faz ele aparecer na nota.                                      |
+| 3  | **SALVAR E SAIR (F2)**.                                                                                       |
+
+Repita no refrigerante (no exemplo, o _Sprite 350ml_, com R$ 10,00). No cadastro de complemento, o bloco **Opções avançadas** existe só por causa deste campo.
+
+<Callout kind="alert" collapsed="false">
+  Se a loja não tem **fiscal ativo**, o bloco **Opções avançadas** nem aparece no cadastro do complemento. Nesse caso, o campo não existe na tela e não há o que preencher.
+</Callout>
+
+## Passo 5. Conferir a conta
+
+Some os valores fiscais e compare com o preço que o cliente paga.
+
+| Item                               | Preço de venda | Valor fiscal |
+| ---------------------------------- | -------------- | ------------ |
+| Combo Tasty Bacon                  | R$ 60,00       | R$ 42,00     |
+| Batata Frita Especial One (brinde) | sem preço      | R$ 8,00      |
+| Sprite 350ml (brinde)              | sem preço      | R$ 10,00     |
+| **Total**                          | **R$ 60,00**   | **R$ 60,00** |
+
+As duas colunas fecham no mesmo número, e é isso que se procura: o cliente paga R$ 60,00, a nota sai com R$ 60,00, e os três itens aparecem nela com o valor que você definiu.
+
+## Vários produtos de uma vez
+
+Para uma linha inteira de combos, não precisa abrir um por um. Use o **Editar em Lote**.
+
+### Etapa 1: selecionar os produtos
+
+Na aba **Produtos**, clique em **Editar em Lote** (1). A etapa 1 abre com **todos** os produtos marcados. Use _Marcar Todos_ para zerar a seleção, a busca para filtrar e o clique no nome para marcar só o que interessa (2). Depois, clique em **PRÓXIMO** (3).
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/cardapio-valor-fiscal/imagens-tratadas/05-lote-selecao.png" width="614" height="384" alt="Etapa 1 do Editar em Lote com a busca, o contador de selecionados e o botão PRÓXIMO" />
+
+| Nº | O que é                                                                                           |
+| -- | ------------------------------------------------------------------------------------------------- |
+| 1  | O botão **Editar em Lote**, na aba _Produtos_.                                                    |
+| 2  | O contador de **selecionados**. Confira este número antes de seguir: o lote vale para todos eles. |
+| 3  | **PRÓXIMO**, para a etapa de campos.                                                              |
+
+### Etapa 2: aplicar o valor fiscal
+
+Marque a caixinha **Valor fiscal** (1); só então o campo aparece. Digite o valor (2) e clique em **PROCESSAR (F2)** (3). Os campos que você **não** marcar ficam como estão.
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/cardapio-valor-fiscal/imagens-tratadas/06-lote-valor-fiscal.png" width="614" height="384" alt="Etapa 2 do Editar em Lote com a caixinha Valor fiscal marcada, o valor digitado e o botão PROCESSAR" />
+
+| Nº | O que é                                                                                                                                         |
+| -- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1  | A caixinha **Valor fiscal**. Sem marcar, o campo nem aparece, e o lote não mexe nele.                                                           |
+| 2  | O valor que vai para **todos** os itens selecionados. Marcar a caixinha e deixar o campo **vazio** é como se **limpa** o valor fiscal em massa. |
+| 3  | **PROCESSAR (F2)**.                                                                                                                             |
+
+### Etapa 3: conferir o resultado
+
+A etapa 3 mostra o resultado item por item (1). É aqui que se confere se todos foram atualizados.
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/cardapio-valor-fiscal/imagens-tratadas/07-lote-resultado.png" width="614" height="194" alt="Recorte da etapa 3 do Editar em Lote: 2 sucesso, com uma linha por produto atualizado" />
+
+| Nº | O que é                                                 |
+| -- | ------------------------------------------------------- |
+| 1  | O resumo **sucesso / erro**, com uma linha por produto. |
+
+<Callout kind="info" collapsed="false">
+  O mesmo lote existe na aba **Complementos**, com a mesma caixinha. É por ali que se configuram os brindes em bloco.
+</Callout>
+
+## Mais exemplos
+
+### Combo com dois brindes (o caso mais comum)
+
+Combo de **R$ 70,00**: lanche, batata e refrigerante, os dois últimos de cortesia.
+
+| Item                  | Valor fiscal |
+| --------------------- | ------------ |
+| Lanche (o item pago)  | R$ 52,00     |
+| Batata (brinde)       | R$ 8,00      |
+| Refrigerante (brinde) | R$ 10,00     |
+| **Soma**              | **R$ 70,00** |
+
+Os R$ 18,00 dos brindes **saem de dentro** dos R$ 70,00 do item pago. A nota continua de R$ 70,00, agora com os três itens dentro dela.
+
+### Promoção "2 lanches por R$ 50,00"
+
+O cliente paga R$ 50,00 pelos dois. Preencha o valor fiscal de cada um de modo que a soma feche nos R$ 50,00: por exemplo R$ 27,00 e R$ 23,00, se um lanche vale mais que o outro, ou R$ 25,00 em cada.
+
+### Quando a soma passa do que o cliente pagou
+
+Suponha um combo de **R$ 60,00** com os valores fiscais mal distribuídos: R$ 50,00 no lanche, R$ 8,00 na batata e R$ 10,00 no refrigerante, soma de R$ 68,00. O sistema **não** emite R$ 68,00: ele ajusta os itens configurados **proporcionalmente** para fechar nos R$ 60,00 que o cliente pagou. Na prática, cada valor cai na mesma proporção (perto de R$ 44,12, R$ 7,06 e R$ 8,82; os centavos dependem do arredondamento).
+
+<Callout kind="alert" collapsed="false">
+  Ninguém emite nota errada por causa disso, mas o valor que você configurou deixa de valer. O jeito de ter na nota exatamente o que você planejou é **fazer a soma fechar** com o preço pago.
+</Callout>
+
+### Produto comum, sem combo
+
+Deixe o campo **vazio**. É o estado normal do cardápio: a nota sai pelo preço de venda, como sempre saiu. O campo só existe para o caso em que os dois números são diferentes.
+
+### Pedido com desconto ou cupom
+
+O total da nota acompanha o que o cliente pagou. Se o desconto derrubar o total abaixo da soma dos valores fiscais, cai na regra anterior: o sistema ajusta proporcionalmente.
+
+### Taxa de serviço
+
+**Fica fora desta conta.** A taxa de serviço de mesas e comandas não entra na divisão dos valores fiscais.
+
+## Como isso aparece na nota
+
+<Callout kind="alert" collapsed="false">
+  **Exemplo fictício, apenas para entendimento.** Os valores abaixo ilustram a divisão; a nota de verdade depende dos seus dados fiscais, do seu regime e do que a sua loja vende.
+</Callout>
+
+Antes, o combo de R$ 60,00 saía como **um item só**, e o brinde não existia na nota:
+
+| Item na nota      | Valor        |
+| ----------------- | ------------ |
+| Combo Tasty Bacon | R$ 60,00     |
+| **Total**         | **R$ 60,00** |
+
+Com o valor fiscal preenchido nos três, a mesma venda sai com os três itens:
+
+| Item na nota              | Valor        |
+| ------------------------- | ------------ |
+| Combo Tasty Bacon         | R$ 42,00     |
+| Batata Frita Especial One | R$ 8,00      |
+| Sprite 350ml              | R$ 10,00     |
+| **Total**                 | **R$ 60,00** |
+
+O que mudou foi o **detalhamento**, não o total.
+
+## Quando algo não funciona
+
+| Sintoma                                               | O que verificar                                                                                                                                    |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Não encontro o campo Valor fiscal**                 | Ele aparece só para loja com **fiscal ativo**. Se a sua loja ainda não emite nota pelo BeeFood, fale com o suporte.                                |
+| **Não encontro o campo no complemento**               | É o mesmo motivo: sem fiscal ativo, o complemento não tem nem o bloco _Opções avançadas_.                                                          |
+| **Achei o bloco, mas não o campo**                    | Confira se você está na aba **Produto** do cadastro, e role o bloco _Opções avançadas_ até o começo: o _Valor fiscal_ é o primeiro item dele.      |
+| **O campo está cinza, não deixa digitar**             | Falta permissão de **editar cardápio** para o seu usuário. Quem administra a conta resolve em [Grupos de Acesso](/manuais/grupos-acesso).          |
+| **Digitei R$ 0,00 e o campo ficou vazio**             | É o comportamento correto: zero e vazio são a mesma coisa, e os dois significam "emitir pelo preço de venda".                                      |
+| **O brinde continua fora da nota**                    | O valor fiscal tem de estar no **cadastro do brinde**, o complemento, não o combo. E só vale para venda emitida **depois** de salvar.              |
+| **A nota saiu com valor diferente do que configurei** | Quase sempre a soma dos valores fiscais passou do total pago, e o sistema ajustou proporcionalmente. Refaça a conta para fechar no preço de venda. |
+| **O total da nota mudou depois de configurar**        | Não muda. O total da nota é sempre o que o cliente pagou; o valor fiscal só reparte esse total.                                                    |
+| **Preenchi e a nota antiga não mudou**                | O valor vale para as próximas emissões. Nota já emitida não é recalculada.                                                                         |
+| **O preço no cardápio mudou**                         | Não pode ter mudado por causa deste campo. Confira o **Preço de Venda**: é provável que ele tenha sido editado por engano.                         |
+| **Quero limpar o valor de muitos produtos**           | Use **Editar em Lote**, marque _Valor fiscal_ e deixe o campo **vazio**.                                                                           |
+
+## Perguntas frequentes
+
+<ExpandableGroup>
+  <Expandable title="O que é o campo Valor fiscal?" default-open="false">
+    É quanto o produto vale **na nota fiscal**, quando esse número é diferente do preço de venda. Serve para repartir o total de um combo ou de uma promoção entre os itens.
+  </Expandable>
+
+  <Expandable title="O que é venda fiscal?" default-open="false">
+    É o nome técnico do mesmo campo (`vendaFiscal`, na API). Na tela ele se chama **Valor fiscal**.
+  </Expandable>
+
+  <Expandable title="Onde fica o campo Valor fiscal?" default-open="false">
+    Em **Cardápio → Produtos**, abra o produto e clique em **Opções avançadas**, no fim da aba _Produto_. O mesmo caminho vale em **Cardápio → Complementos**.
+  </Expandable>
+
+  <Expandable title="O valor fiscal muda o preço que o cliente paga?" default-open="false">
+    Não. O cliente paga o **Preço de Venda**. O valor fiscal aparece só na nota.
+  </Expandable>
+
+  <Expandable title="O valor fiscal muda o total da nota?" default-open="false">
+    Não. O total da nota é sempre igual ao que o cliente pagou. O campo só divide esse total entre os itens.
+  </Expandable>
+
+  <Expandable title="Por que o brinde do combo não aparecia na nota?" default-open="false">
+    Porque ele valia R$ 0,00 na venda. Com um valor fiscal preenchido ele passa a aparecer, e esse valor sai de dentro do item pago.
+  </Expandable>
+
+  <Expandable title="Como fazer a batata e o refrigerante de cortesia saírem na nota?" default-open="false">
+    Preencha o **Valor fiscal** no cadastro de cada um (eles são complementos) e ajuste o valor fiscal do combo para que a soma feche no preço que o cliente paga.
+  </Expandable>
+
+  <Expandable title="E se eu esquecer de ajustar o combo?" default-open="false">
+    A soma passa do total pago e o sistema ajusta os itens configurados proporcionalmente. A nota sai certa, mas não com os valores que você planejou.
+  </Expandable>
+
+  <Expandable title="O que acontece se eu deixar o campo vazio?" default-open="false">
+    O produto é emitido **pelo preço de venda**, que é o comportamento de sempre.
+  </Expandable>
+
+  <Expandable title="Posso colocar R$ 0,00 para o item não sair na nota?" default-open="false">
+    Não. Zero é tratado como vazio, e vazio quer dizer "emitir pelo preço de venda".
+  </Expandable>
+
+  <Expandable title="Posso colocar um valor maior que o preço de venda?" default-open="false">
+    A tela aceita, mas não serve para aumentar a nota: o total continua sendo o que o cliente pagou, e os valores configurados são ajustados para caber nele.
+  </Expandable>
+
+  <Expandable title="O valor fiscal vale para todas as filiais?" default-open="false">
+    O campo é **um só por produto**, diferente do preço de venda, que pode variar por cardápio. Se a sua operação precisa de valores fiscais diferentes por filial, fale com o suporte antes de configurar.
+  </Expandable>
+
+  <Expandable title="Preciso preencher em todos os produtos do cardápio?" default-open="false">
+    Não. Só onde o valor da nota é diferente do preço de venda, tipicamente combos, promoções e brindes. O resto fica vazio.
+  </Expandable>
+
+  <Expandable title="Como configurar vários produtos de uma vez?" default-open="false">
+    Em **Cardápio → Produtos → Editar em Lote**, marque **Valor fiscal**, digite o valor e clique em _PROCESSAR_. Existe o mesmo lote na aba **Complementos**.
+  </Expandable>
+
+  <Expandable title="Como limpar o valor fiscal de vários itens?" default-open="false">
+    No **Editar em Lote**, marque a caixinha **Valor fiscal** e deixe o campo **vazio**. Isso limpa o valor dos itens selecionados.
+  </Expandable>
+
+  <Expandable title="A taxa de serviço entra nessa conta?" default-open="false">
+    Não. Ela fica fora da divisão dos valores fiscais.
+  </Expandable>
+
+  <Expandable title="Vale para NFC-e e para NF-e?" default-open="false">
+    O campo é da emissão da nota, qualquer que seja o modelo que a sua loja emite. O que muda é o documento, não a regra do campo.
+  </Expandable>
+
+  <Expandable title="Vale para pedido de iFood e dos outros marketplaces?" default-open="false">
+    Sim. O valor é do **produto**, então vale para qualquer venda dele.
+  </Expandable>
+
+  <Expandable title="Preciso de permissão especial para preencher?" default-open="false">
+    Não. Basta a permissão de **editar o cardápio**, a mesma de mudar nome e descrição. Não é preciso ter permissão de preço.
+  </Expandable>
+
+  <Expandable title="Por que o campo não aparece na minha tela?" default-open="false">
+    Porque a loja não está com o **fiscal ativo**. O campo só é exibido para quem emite nota pelo BeeFood.
+  </Expandable>
+
+  <Expandable title="Existe uma coluna de valor fiscal na lista do cardápio?" default-open="false">
+    Não. Para conferir, abra o produto e veja em _Opções avançadas_.
+  </Expandable>
+
+  <Expandable title="Mudei o valor fiscal. As notas antigas mudam?" default-open="false">
+    Não. Valem para as próximas emissões.
+  </Expandable>
+
+  <Expandable title="Preciso emitir nota de novo depois de configurar?" default-open="false">
+    Não. A configuração entra nas vendas seguintes.
+  </Expandable>
+
+  <Expandable title="Dá para configurar pelo celular?" default-open="false">
+    Sim. O cadastro de produto do aplicativo tem o mesmo bloco **Opções avançadas** com o campo **Valor fiscal**.
+  </Expandable>
+</ExpandableGroup>
+
+## Precisa de ajuda?
+
+Fale com o [suporte BeeFood](/manuais/contato-suporte) informando: nome da loja e **filial**, o **produto** e os **complementos** envolvidos, o valor fiscal que você preencheu em cada um, o preço de venda do combo e o **número da nota** que saiu diferente do esperado.
+
+## Manuais relacionados
+
+<Columns cols="2">
+  <Card title="Cardápio: fundamentos" href="/cardapio-fundamentos" icon="book-open" horizontal="false">
+    Como montar combo, grupo de opções e brinde no cardápio.
+  </Card>
+
+  <Card title="Reforma tributária: IBS e CBS no cadastro" href="/reforma-tributaria" icon="shield" horizontal="false">
+    Os outros campos fiscais do produto e o que cada um preenche na nota.
+  </Card>
+
+  <Card title="Fechamento fiscal" href="/manuais/fechamento-fiscal" icon="bar-chart" horizontal="false">
+    Onde conferir as notas emitidas no período e exportar os relatórios do mês.
+  </Card>
+
+  <Card title="Edição de impostos" href="/edicao-fiscal" icon="edit" horizontal="false">
+    Corrija o cadastro fiscal dos produtos quando a configuração sair errada.
+  </Card>
+</Columns>
+

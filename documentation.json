@@ -193,15 +193,7 @@
                     "path": "cardapio-digital-presencial-qrcode"
                   },
                   {
-                    "title": "💰 Configurar Cashback",
-                    "path": "cashback-configurar"
-                  },
-                  {
-                    "title": "📲 Operar Cashback",
-                    "path": "cashback-operar"
-                  },
-                  {
-                    "title": "🟢 Venda Sugestiva (UpSell)",
+                    "title": "�� Venda Sugestiva (UpSell)",
                     "path": "cardapio-digital-venda-sugestiva-upsell"
                   },
                   {
@@ -407,10 +399,6 @@
                   {
                     "title": "📣 Campanhas de WhatsApp",
                     "path": "campanhas-whatsapp"
-                  },
-                  {
-                    "title": "🤖 Campanhas Inteligentes WhatsApp",
-                    "path": "campanhas-inteligentes-whatsapp"
                   },
                   {
                     "title": "📈 Indicadores do WhatsApp",
@@ -657,18 +645,8 @@
                 ]
               },
               {
-                "group": "📦 Estoque Avançado",
-                "path": "estoque-avancado",
-                "pages": [
-                  {
-                    "title": "📈 Estoque - Gestão Avançada",
-                    "path": "estoque-gestao-avancada"
-                  },
-                  {
-                    "title": "📋 Ficha Técnica",
-                    "path": "ficha-tecnica"
-                  }
-                ]
+                "title": "📦 Estoque Avançado",
+                "path": "estoque-avancado"
               },
               {
                 "group": "📋 Emissão Fiscal",
@@ -693,6 +671,10 @@
                   {
                     "title": "📜 Reforma Tributária (IBS/CBS)",
                     "path": "reforma-tributaria"
+                  },
+                  {
+                    "title": "🏷️ Valor do Item na Fiscal",
+                    "path": "manuais/cardapio-valor-fiscal"
                   },
                   {
                     "group": "📁 Fechamento Fiscal",
@@ -844,14 +826,6 @@
                   {
                     "title": "📊 O pedido do totem no painel",
                     "path": "manuais/totem-venda-no-painel"
-                  },
-                  {
-                    "title": "🟢 Venda Sugestiva (UpSell)",
-                    "path": "venda-sugestiva-upsell"
-                  },
-                  {
-                    "title": "🌐 Tradução do Cardápio",
-                    "path": "cardapio-presencial-ingles-espanhol"
                   }
                 ]
               },
@@ -862,14 +836,6 @@
                   {
                     "title": "🔒 Modo Kiosk (Travar Tablet)",
                     "path": "modo-kiosk-travar-tablet"
-                  },
-                  {
-                    "title": "🟢 Venda Sugestiva (UpSell)",
-                    "path": "venda-sugestiva-upsell"
-                  },
-                  {
-                    "title": "🌐 Tradução do Cardápio",
-                    "path": "cardapio-presencial-ingles-espanhol"
                   }
                 ]
               },
