@@ -557,14 +557,6 @@
                       {
                         "title": "🛵 Pick N Go!",
                         "path": "integracao-pick-n-go"
-                      },
-                      {
-                        "title": "🛵 Entregas Expressas",
-                        "path": "integracao-entregas-expressas"
-                      },
-                      {
-                        "title": "🛵 Route Delivery",
-                        "path": "integracao-route-delivery"
                       }
                     ]
                   },
@@ -612,6 +604,23 @@
                       {
                         "title": "🔗 Domínio próprio e subdomínio",
                         "path": "dominio-proprio"
+                      }
+                    ]
+                  },
+                  {
+                    "group": "🤝 Parceiros",
+                    "pages": [
+                      {
+                        "title": "🛵 Entregas Expressas",
+                        "path": "integracao-entregas-expressas"
+                      },
+                      {
+                        "title": "🛵 Route Delivery",
+                        "path": "integracao-route-delivery"
+                      },
+                      {
+                        "title": "🤖 Natural Bot",
+                        "path": "integracao-natural-bot"
                       }
                     ]
                   }
