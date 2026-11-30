@@ -469,6 +469,10 @@
                   {
                     "title": "📱 Dispositivos (código de ativação)",
                     "path": "manuais/dispositivos-codigo-ativacao"
+                  },
+                  {
+                    "title": "💵 Gaveta de Dinheiro",
+                    "path": "manuais/gaveta-dinheiro"
                   }
                 ]
               },

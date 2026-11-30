@@ -1,0 +1,171 @@
+---
+title: Gaveta de Dinheiro
+description: >-
+  Configure a gaveta de dinheiro pela impressora do caixa e saiba quando ela
+  abre, como testar e o que fazer se houver falhas.
+---
+## Como funciona
+
+A gaveta de dinheiro abre pela impressora do caixa, sem precisar imprimir um cupom. Depois de configurada, ela abre nas operações em dinheiro e pelo botão **ABRIR GAVETA** na tela do Caixa.
+
+A gaveta é ligada à entrada **DK**, na traseira da impressora, por um cabo parecido com o de telefone. Quando recebe a ordem do BeeFood, a impressora envia um pulso elétrico pelo cabo para destravar a gaveta.
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/gaveta-dinheiro/imagens-tratadas/01-como-funciona.png" width="2160" height="1300" alt="Desenho do BeeFood enviando uma ordem para a impressora, que envia um pulso para a gaveta de dinheiro" caption="Como a gaveta abre: o BeeFood manda a ordem, e a impressora dá o pulso." />
+
+<Callout kind="info" collapsed="false">
+  O sistema avisa **"Comando enviado para a gaveta"**, nunca "gaveta aberta". O comando não informa se a gaveta destravou, então confira olhando para ela.
+</Callout>
+
+## Antes de começar
+
+<Callout kind="info" collapsed="false">
+  Faça a configuração no **computador**. O campo da gaveta não aparece na versão para celular.
+</Callout>
+
+Confira os itens antes de configurar:
+
+| Verifique                                                    | Por quê                                                    |
+| ------------------------------------------------------------ | ---------------------------------------------------------- |
+| O cabo da gaveta está na porta **DK** da impressora          | Ele não deve ser ligado à porta de rede nem ao computador. |
+| A **chave** da gaveta está destravada                        | A gaveta trancada não abre com o comando.                  |
+| A impressora do caixa está cadastrada e imprimindo           | Se o cupom não sai, a gaveta também não abre.              |
+| O módulo de impressão está na versão **1.0.6.2** ou superior | A atualização é automática.                                |
+
+Quase toda impressora térmica de cupom aceita o comando, incluindo POS 80 genérica, Epson, Bematech, Daruma, Elgin e Sunmi. As opções de modelo **Epson P2** e **Externo** são exceções: nelas o comando não existe, e o sistema avisa na hora.
+
+## Configurar a gaveta
+
+<Steps>
+  <Step title="Abrir o cadastro da impressora do caixa" title-type="p">
+    No menu, vá em **Configuração → Impressão**. Na lista **Impressoras Cadastradas**, encontre a impressora à qual o cabo da gaveta está ligado e clique no **lápis** da linha dela.
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/gaveta-dinheiro/imagens-tratadas/02-impressoras-cadastradas.png" width="2160" height="455" alt="Tela de Impressão com o menu e o lápis da impressora destacados" caption="Configuração → Impressão, com a lista de impressoras cadastradas." />
+
+    As marcações mostram **Impressão** no menu de Configuração (1) e o **lápis** da impressora (2).
+  </Step>
+
+  <Step title="Ligar a chave e testar" title-type="p">
+    No cadastro da impressora, procure o cartão **Gaveta de Dinheiro**. Ligue a chave **"Esta impressora tem gaveta de dinheiro ligada"** (1), clique em **TESTAR GAVETA** (2) e confira se a gaveta destravou. Depois, clique em **SALVAR** (3).
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/gaveta-dinheiro/imagens-tratadas/03-card-gaveta-dinheiro.png" width="1522" height="1350" alt="Cartão Gaveta de Dinheiro com a chave, o botão de teste e a opção de salvar destacados" caption="O cartão Gaveta de Dinheiro, no cadastro da impressora." />
+
+    Ligue a chave somente na impressora onde o cabo está ligado. **TESTAR GAVETA** fica disponível depois que a chave é ligada e envia a ordem sem precisar de uma venda. Use **SALVAR (F2)** para manter a configuração.
+
+    O teste pede autorização de gerente e responde **"Comando enviado para a gaveta"**, com o aviso _"Confira se a gaveta ligada nesta impressora destravou."_ Confira a gaveta para saber se ela abriu.
+  </Step>
+
+  <Step title="Escolher a impressora do caixa" title-type="p">
+    Ainda em **Configuração → Impressão**, encontre o cartão **Impressora do meu usuário**. Clique em **Mostrar configurações avançadas** (1) e escolha a impressora da gaveta no campo **Impressora Caixa** (2).
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/gaveta-dinheiro/imagens-tratadas/04-impressora-caixa.png" width="1630" height="545" alt="Configurações avançadas com o campo Impressora Caixa destacado" caption="O campo Impressora Caixa, nas configurações avançadas." />
+
+    Na imagem, as configurações avançadas já estão abertas, por isso o link aparece como _Ocultar_. Escolha a impressora da gaveta no campo **Impressora Caixa**. Deixar em _Impressora padrão_ não serve: o cupom sai, mas a gaveta não abre.
+
+    Esse campo vale para o computador em uso. Em cada caixa da loja, repita esta etapa no computador daquele caixa.
+
+    <Callout kind="tip" collapsed="false">
+      Se o botão **ABRIR GAVETA** não aparecer depois da configuração, saia do sistema e entre novamente naquele computador. A lista de impressoras fica guardada por um dia.
+    </Callout>
+  </Step>
+
+  <Step title="Desfazer a configuração antiga no Windows" title-type="p">
+    Se a gaveta já estava configurada pelo driver da impressora no Windows, altere a opção _Cash drawer_ ou _Open drawer before printing_ para **"No cash drawer present"**. A configuração antiga não é mais necessária e, se continuar ligada, a gaveta abre duas vezes.
+
+    No Windows, vá em **Dispositivos → Impressoras e scanners → sua impressora → Gerenciar → Preferências de impressão → Avançado**. Na lista **Cash drawer**, escolha **"No cash drawer present"**.
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/gaveta-dinheiro/imagens-tratadas/05-driver-antigo-windows.png" width="1998" height="866" alt="Preferências da impressora no Windows com a opção de gaveta no driver destacada" caption="A opção de gaveta no driver da impressora, no Windows." />
+  </Step>
+</Steps>
+
+## Onde a gaveta abre no dia a dia
+
+A gaveta abre automaticamente nas três operações abaixo. Nesses casos, o sistema só mostra um aviso se houver falha.
+
+| Quando                           | Onde                        | O que você vê                                                               |
+| -------------------------------- | --------------------------- | --------------------------------------------------------------------------- |
+| **Venda em dinheiro confirmada** | Tela de pagamento do pedido | Nada. A gaveta abre.                                                        |
+| **Sangria ou acréscimo**         | Tela do Caixa               | Nada. A gaveta abre.                                                        |
+| **Fechamento de caixa**          | Tela do Caixa               | Nada. A gaveta abre.                                                        |
+| **Botão ABRIR GAVETA**           | Tela do Caixa               | Pede autorização de gerente e confirma **"Comando enviado para a gaveta"**. |
+
+Na tela do **Caixa**, as marcações indicam as operações que abrem a gaveta:
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/gaveta-dinheiro/imagens-tratadas/06-caixa-abrir-gaveta.png" width="1940" height="1162" alt="Tela do Caixa com sangria, acréscimo, abertura da gaveta e fechamento de caixa destacados" caption="A tela do Caixa, com o botão ABRIR GAVETA." />
+
+1. **SANGRIA**: retirada de dinheiro. Abre a gaveta automaticamente.
+2. **ACRÉSCIMO**: entrada de dinheiro. Abre a gaveta automaticamente.
+3. **ABRIR GAVETA**: envia o comando quando você precisar, com autorização de gerente.
+4. **FECHAR CAIXA**: abre a gaveta automaticamente para conferir o dinheiro.
+
+O botão **ABRIR GAVETA** aparece somente quando a impressora de caixa do usuário está com a gaveta ligada no cadastro.
+
+## Quando o sistema pede senha de gerente
+
+**ABRIR GAVETA** e **TESTAR GAVETA** pedem autorização com o título **"Abrir Gaveta de Dinheiro"** e a mensagem _"Digite a senha do gerente para abrir a gaveta"_.
+
+- Quem **já é gerente** abre diretamente, sem digitar a senha.
+- Quem **não é gerente** precisa da senha de um gerente. Sem ela, a gaveta não abre.
+
+O sistema registra quem autorizou. As operações automáticas não pedem senha para abrir a gaveta, pois acontecem dentro de operações que já têm as próprias permissões.
+
+## Se a gaveta não abrir
+
+Leia primeiro a mensagem que apareceu na tela:
+
+| Mensagem                                                         | O que aconteceu                                              | O que fazer                                                 |
+| ---------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| **"Comando enviado para a gaveta"**                              | A impressora aceitou a ordem.                                | Se a gaveta não destravou, confira os itens físicos abaixo. |
+| **"Gaveta não habilitada para esta impressora"**                 | A chave do cadastro está desligada.                          | Ligue a chave no cadastro da impressora e salve.            |
+| **"O modelo configurado não tem comando de abertura de gaveta"** | O modelo do cadastro é **Epson P2** ou **Externo**.          | Corrija o modelo no cadastro da impressora.                 |
+| **"Não foi possível enviar o comando para a impressora"**        | A impressora recusou o comando ou está inacessível.          | Confira se ela está ligada, com papel e imprimindo.         |
+| Aviso de que o **servidor de impressão** não está aberto         | O programa de impressão não está rodando naquele computador. | Faça a mesma conferência de quando o cupom não imprime.     |
+
+Se a mensagem foi **"Comando enviado para a gaveta"** e ela não abriu, confira nesta ordem:
+
+<Steps>
+  <Step title="Verificar a chave" title-type="p">
+    Confira se a chave da gaveta está destravada.
+  </Step>
+
+  <Step title="Conferir o cabo" title-type="p">
+    Confira se o cabo está na porta **DK** da impressora, e não em outra porta ou no computador.
+  </Step>
+
+  <Step title="Conferir a tensão" title-type="p">
+    Confira se a tensão da gaveta é compatível com a da impressora. Uma gaveta de 24V em uma impressora de 12V não destrava.
+  </Step>
+
+  <Step title="Conferir a impressora do caixa" title-type="p">
+    Confira se a gaveta está ligada à impressora escolhida no campo **Impressora Caixa**.
+  </Step>
+
+  <Step title="Testar a gaveta" title-type="p">
+    No cadastro da impressora, clique em **TESTAR GAVETA**. O teste envia a ordem sem precisar passar pelo fluxo de venda.
+  </Step>
+</Steps>
+
+## Quem abriu a gaveta
+
+Em **Configuração → Histórico Alteração**, busque por **Gaveta**. Cada tentativa relevante aparece com o tipo **Gaveta de Dinheiro**, o que aconteceu, quem fez e quem autorizou.
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/gaveta-dinheiro/imagens-tratadas/07-historico-gaveta.png" width="1815" height="805" alt="Histórico de alterações filtrado pelas aberturas de gaveta, com tipo, resultado e autorização destacados" caption="O histórico, filtrado pelas aberturas de gaveta." />
+
+As marcações na imagem indicam:
+
+1. **Gaveta de Dinheiro**: o tipo das linhas de abertura. As linhas do tipo _Impressora_ mostram mudanças no cadastro, como ligar ou desligar a chave.
+2. **O que aconteceu**: no exemplo, uma tentativa que não abriu, com o motivo.
+3. **Escudo da liberação de segurança**: clique para ver qual gerente autorizou.
+
+Toda falha fica registrada nas quatro situações de abertura. Uma venda em dinheiro bem-sucedida não gera registro de abertura, para não criar uma linha por venda.
+
+## O que o sistema não faz
+
+1. **Não confirma que a gaveta abriu.** A ordem é de mão única. Se não houver gaveta no cabo, nada acontece e nenhum erro aparece.
+2. **Não descobre se existe gaveta ligada.** Quem informa isso é você, ligando a chave.
+3. **Não avisa se a gaveta ficou aberta.**
+4. **Uma gaveta por impressora de caixa.** Gaveta em impressora de cozinha, bar ou expedição, e mais de uma gaveta na loja, não estão cobertas nesta versão.
+5. **Não abre à distância.** A gaveta abre pelo computador que tem a impressora.
+
+## Precisa de ajuda?
+
+Fale com o **suporte BeeFood** e informe a marca e o modelo da impressora e da gaveta, a mensagem que apareceu na tela e se o **TESTAR GAVETA** funciona.
