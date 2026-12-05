@@ -486,6 +486,10 @@
                   {
                     "title": "👥 Grupos de Acesso",
                     "path": "manuais/grupos-acesso"
+                  },
+                  {
+                    "title": "🔑 Acesso Compartilhado",
+                    "path": "manuais/acesso-compartilhado"
                   }
                 ]
               },
