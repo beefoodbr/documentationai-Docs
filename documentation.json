@@ -631,6 +631,10 @@
                         "path": "integracao-natural-bot"
                       }
                     ]
+                  },
+                  {
+                    "title": "🤖 MCP",
+                    "path": "mcp"
                   }
                 ]
               }
