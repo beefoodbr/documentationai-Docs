@@ -1,0 +1,193 @@
+---
+title: Toqan - IA do iFood
+description: >-
+  Conecte o BeeFood ao Toqan, escolha as permissões de acesso e consulte
+  pedidos, vendas e outros dados do restaurante.
+---
+## O que é o Toqan
+
+O Toqan é o assistente de inteligência artificial que o iFood oferece aos restaurantes parceiros. Ele já conhece os seus números do iFood. Ao conectar o **BeeFood**, ele também passa a responder sobre pedidos, formas de pagamento, vendas, cardápio e cupons do seu sistema.
+
+Depois de conectar, você pergunta em português, por exemplo, _"quanto vendi nos últimos 30 dias?"_, e o Toqan busca os **dados reais** no BeeFood para responder.
+
+A conexão leva cerca de **2 minutos** e é feita uma vez. Você escolhe o que o Toqan pode ver e alterar. A sua senha é digitada no site da BeeFood e **nunca** é entregue ao Toqan.
+
+<Callout kind="info" collapsed="false">
+  As imagens têm **marcações em verde** (setas e números) indicando onde clicar.
+</Callout>
+
+## Antes de começar
+
+| Você precisa de                                              | Detalhe                                                                                                                                                                                 |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Acesso ao Toqan                                              | Entre em [portal.restaurantes.toqan.com.br](https://portal.restaurantes.toqan.com.br) com a sua conta do **iFood Parceiros**. O iFood envia um código de 6 dígitos por e-mail no login. |
+| O primeiro acesso do Toqan concluído                         | Informe seu nome, aceite os termos de uso e confirme a loja do iFood reconhecida. Se o Toqan pedir seu WhatsApp, clique em **Adicionar depois**. Isso não atrapalha a conexão.          |
+| O login e a senha do **usuário principal** do painel BeeFood | Só o usuário principal autoriza. Um usuário secundário recebe a mensagem _"Somente o usuário principal da conta pode autorizar"_ e não consegue concluir.                               |
+
+A autorização vale para a **empresa daquela conta BeeFood**, com todos os cardápios dela. Para conectar outro restaurante, autorize com o login dele.
+
+Você **não** precisa do botão **Adicionar servidor MCP** nem de colar um endereço: a BeeFood tem um cartão próprio na lista de conexões do Toqan.
+
+## Conectar o BeeFood ao Toqan
+
+<Steps>
+  <Step title="Abra as conexões externas e ache a BeeFood" title-type="h3">
+    No menu da esquerda, clique em **Conexões externas** (1). No campo **Buscar conexão** (2), no topo da página, digite `BeeFood`. Quando o cartão da BeeFood aparecer, clique no **+** (3).
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/integracao-toqan/imagens-tratadas/01-conexoes-filtro-beefood.png" width="1339" height="657" alt="Conexões externas, com o filtro BeeFood e o cartão da BeeFood" caption="Conexões externas, com o filtro BeeFood e o cartão da BeeFood" />
+
+    Enquanto a conexão não existe, o cartão fica na seção **Outros**. Depois de conectar, ele sobe para **Conectado**.
+  </Step>
+
+  <Step title="Autorize o acesso aos seus dados" title-type="h3">
+    O Toqan abre uma janela do site da BeeFood. Se você não estiver logado no painel naquele navegador, entre com seu e-mail e senha do BeeFood. Em seguida aparece a tela **Conectar com BeeFood**.
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/integracao-toqan/imagens-tratadas/02-conectar-com-beefood.png" width="918" height="1826" alt="A tela Conectar com BeeFood, com a tabela de permissões" caption="A tela Conectar com BeeFood, com a tabela de permissões" />
+
+    | Nº | O que conferir ou fazer                                                                                                                                         |
+    | -- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | 1  | Em **Autorizando como**, confira o restaurante que vai liberar o acesso. Para autorizar outro restaurante, clique em **Trocar conta** e entre com o login dele. |
+    | 2  | Nas colunas **Leitura** e **Escrita**, desmarque as permissões que não quiser liberar. As caixinhas chegam **todas marcadas**.                                  |
+    | 3  | Clique em **PERMITIR**. O botão só funciona com pelo menos uma caixinha marcada.                                                                                |
+
+    Confira também o endereço do navegador: a tela de autorização é da **BeeFood**, e só nela você deve digitar sua senha.
+
+    **Leitura** deixa o Toqan consultar; **Escrita** deixa ele alterar. Marcar Escrita marca Leitura junto, e desmarcar Leitura desmarca Escrita: não existe alterar sem poder consultar. Se estiver em dúvida, deixe só a coluna Leitura. Para perguntar sobre vendas, pedidos e cardápio, a leitura basta.
+
+    As treze permissões são:
+
+    | Permissão    | O que o Toqan vê ou altera                 |
+    | ------------ | ------------------------------------------ |
+    | Loja         | Horários, entrega e formas de pagamento    |
+    | Pedidos      | Pedidos e o status deles                   |
+    | Catálogo     | Cardápio: grupos, produtos e complementos  |
+    | Clientes     | Cadastro de clientes                       |
+    | Cupons       | Cupons de desconto                         |
+    | Avaliações   | Avaliações dos clientes                    |
+    | Estoque      | Insumos, categorias, itens e movimentações |
+    | Entregadores | Dados dos entregadores                     |
+    | Garçons      | Dados dos garçons                          |
+    | Webhooks     | Cadastro de webhooks                       |
+    | WhatsApp     | Conexões, conversas e mensagens            |
+    | Caixa        | Consulta dos caixas, **só leitura**        |
+    | Usuários     | Consulta dos usuários, **só leitura**      |
+
+    **Caixa** e **Usuários** não têm caixinha na coluna Escrita. A coluna fica vazia mesmo, não é defeito da tela.
+
+    Depois do **PERMITIR**, a janela se fecha sozinha e você volta para a lista de conexões do Toqan.
+  </Step>
+
+  <Step title="Confira a conexão e as ferramentas" title-type="h3">
+    Com o filtro `BeeFood` ainda digitado, confira se o cartão aparece na seção **Conectado**, com o selo verde (1). O botão de três pontinhos abre **Gerenciar ferramentas** (2) e **Desconectar** (3).
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/integracao-toqan/imagens-tratadas/03-conectado-e-menu.png" width="1339" height="515" alt="O cartão da BeeFood conectado, com o menu de três pontinhos aberto" caption="O cartão da BeeFood conectado, com o menu de três pontinhos aberto" />
+
+    Em **Gerenciar ferramentas** estão as seis ferramentas que a BeeFood entregou ao Toqan. Todas chegam ligadas.
+
+    <Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/integracao-toqan/imagens-tratadas/04-gerenciar-ferramentas.png" width="1360" height="1150" alt="O diálogo Gerenciar ferramentas, com as seis ferramentas da BeeFood" caption="O diálogo Gerenciar ferramentas, com as seis ferramentas da BeeFood" />
+
+    | Nº | O que é                                                                                              |
+    | -- | ---------------------------------------------------------------------------------------------------- |
+    | 1  | **Ativar todas**: liga e desliga a lista inteira de uma vez.                                         |
+    | 2  | Uma chave por ferramenta. Desligar uma tira só aquela habilidade do Toqan; a conexão continua ativa. |
+    | 3  | **Salvar**. Sem isso, o que você mexeu não vale.                                                     |
+
+    Os nomes aparecem em inglês, com o prefixo `Beefood_`. Cinco ferramentas leem a documentação pública da API da BeeFood. Só a `Beefood_execute_beefood_request` acessa os dados do seu restaurante e usa a autorização que você acabou de conceder.
+
+    <Callout kind="alert" collapsed="false">
+      Se você desligar `Beefood_execute_beefood_request`, o Toqan deixa de enxergar os dados da sua loja. Em caso de dúvida, mantenha as ferramentas como vieram.
+    </Callout>
+  </Step>
+</Steps>
+
+## A primeira conversa sobre vendas
+
+Clique em **Nova conversa** (1), no menu da esquerda, e pergunte citando a BeeFood. Por exemplo:
+
+> No BeeFood, liste os últimos 5 pedidos do meu restaurante com valor e forma de pagamento, e diga quanto vendi nos últimos 30 dias.
+
+O Toqan mostra quantos passos deu para responder e, em **Mostrar detalhes**, quais consultas fez. Assim você confere que ele buscou os dados.
+
+A imagem mostra a pergunta (2) e a tabela de pedidos (3) montada com os dados do restaurante:
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/integracao-toqan/imagens-tratadas/05-conversa-pergunta-e-tabela.png" width="1339" height="645" alt="A conversa com a pergunta e a tabela dos últimos pedidos" caption="A conversa com a pergunta e a tabela dos últimos pedidos" />
+
+Mais abaixo, na mesma resposta, aparece o total do período (1), com valor, quantidade de pedidos, ticket médio e o critério usado para chegar ao resultado.
+
+<Image src="https://raw.githubusercontent.com/BeeFood-Sistema-para-Restaurantes/beefood-web-react-manual/main/manuais/integracao-toqan/imagens-tratadas/06-conversa-total-30-dias.png" width="1280" height="800" alt="O total vendido nos últimos 30 dias, no fim da resposta" caption="O total vendido nos últimos 30 dias, no fim da resposta" />
+
+A conversa fica guardada em **Conversas recentes**. O Toqan também sugere próximos recortes, como vendas por canal e produtos mais vendidos.
+
+### Perguntas que funcionam
+
+- Quanto vendi no BeeFood nos últimos 30 dias?
+- Quais pedidos do BeeFood ainda estão em aberto?
+- Quantos pedidos eu tive cancelados hoje, e por quê?
+- Liste os produtos do meu cardápio no BeeFood.
+- Liste os cupons ativos.
+- Compare as vendas do BeeFood com as do iFood neste mês.
+
+Duas dicas que mudam o resultado:
+
+- **Cite a BeeFood na pergunta.** O Toqan já tem os dados do iFood. Sem dizer de onde você quer o número, ele responde pelo lado do iFood.
+- **Peça um período por vez.** Um relatório de três meses em uma pergunta só costuma bater no limite de velocidade da API e voltar com erro. Peça mês a mês.
+
+<Callout kind="info" collapsed="false">
+  As respostas são geradas por inteligência artificial e podem conter erros. Antes de tomar uma decisão com base nos números, confira os dados no painel.
+</Callout>
+
+## O que a conexão não faz
+
+- **Não imprime, não abre caixa e não mexe no PDV.** O Toqan fala com a API do seu restaurante, não com o seu computador.
+- **Não vê o que você não liberou.** Uma permissão desmarcada retorna erro de permissão, e o Toqan não tem como contornar.
+- **Não altera caixa nem usuário.** Essas duas permissões são de consulta.
+- **Não serve para dois restaurantes na mesma conexão.** Cada autorização vale para a empresa da conta que autorizou.
+- **Não substitui o painel.** Uma alteração feita pelo Toqan aparece no sistema na hora e não se desfaz sozinha, assim como uma alteração feita no painel.
+
+## Quanto tempo a conexão dura
+
+A conexão se renova sozinha enquanto estiver em uso. Duas situações pedem uma nova autorização:
+
+| Situação                                                  | O que fazer                                                                                          |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Você demorou na autorização e ela falhou                  | O link vale **10 minutos** e serve uma vez só. Volte ao Toqan e clique no **+** do cartão outra vez. |
+| O Toqan ficou mais de **30 dias** sem consultar a BeeFood | A renovação vence nesse prazo, e o Toqan vai pedir para conectar de novo.                            |
+
+## Como desconectar
+
+Você pode desconectar pelos dois lados. Um não depende do outro.
+
+**No Toqan**: no cartão da BeeFood, clique nos três pontinhos e em **Desconectar**. O Toqan pede confirmação. Ao confirmar, a conexão cai, mas as conversas antigas continuam salvas com as respostas que já tinham.
+
+**No painel BeeFood**: em **Aplicativos → API Aberta**, abra a aba **Avançado**. Em **Aplicativos conectados**, encontre o Toqan com a data e as permissões que recebeu. Clique em **CANCELAR ACESSO** e confirme. O acesso cai na hora e precisa ser autorizado de novo.
+
+Depois de desconectar no Toqan, o cartão volta para a lista de conectores disponíveis e pode ser conectado outra vez.
+
+## Quando algo dá errado
+
+| O que acontece                                          | O que fazer                                                                                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Não acho a BeeFood na lista                             | Digite `BeeFood` no campo **Buscar conexão**, no topo. Com o filtro, só ela fica na tela.                                       |
+| _"Somente o usuário principal da conta pode autorizar"_ | Você entrou com um usuário secundário do BeeFood. Clique em **Trocar conta** e entre com o usuário principal.                   |
+| _"Este pedido de autorização é inválido ou expirou"_    | O link passou dos 10 minutos ou já foi usado. Recomece pelo **+** do cartão.                                                    |
+| O botão **PERMITIR** não funciona                       | Nenhuma permissão está marcada. Marque pelo menos uma.                                                                          |
+| A janela de autorização não abriu                       | O navegador pode ter bloqueado a janela. Libere o bloqueio de pop-up para o portal do Toqan e clique no **+** de novo.          |
+| Fechei a janela antes de terminar                       | Nada foi autorizado. Clique no **+** do cartão e refaça a conexão.                                                              |
+| O Toqan responde sobre o iFood, não sobre a BeeFood     | Cite a BeeFood na pergunta, por exemplo: _"no BeeFood, quanto vendi hoje?"_                                                     |
+| O Toqan diz que não tem permissão                       | Desconecte, conecte de novo e marque a permissão que falta. Para perguntas sobre pedidos, por exemplo, marque **Pedidos**.      |
+| O Toqan diz que não encontra sua loja                   | A ferramenta `Beefood_execute_beefood_request` pode estar desligada em **Gerenciar ferramentas**. Ligue e clique em **Salvar**. |
+| A resposta veio com erro de limite de velocidade        | A pergunta pode ter abrangido um período grande demais. Peça um período menor.                                                  |
+
+## Precisa de ajuda?
+
+Fale com o **suporte BeeFood** informando em qual passo você parou e a mensagem exata que apareceu na tela.
+
+## Leitura relacionada
+
+<Columns cols="1">
+  <Card title="Conectar o BeeFood ao ChatGPT ou ao Claude" href="/mcp" icon="book-open" horizontal="false">
+    Veja o manual de MCP para conectar outros assistentes ao BeeFood.
+  </Card>
+</Columns>
+
+_Última atualização: dezembro/2026, BeeFood · Integração com o Toqan_

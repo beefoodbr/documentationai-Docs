@@ -612,6 +612,10 @@
                       {
                         "title": "🔗 Domínio próprio e subdomínio",
                         "path": "dominio-proprio"
+                      },
+                      {
+                        "title": "Toqan - IA do iFood",
+                        "path": "integracao-toqan"
                       }
                     ]
                   },
